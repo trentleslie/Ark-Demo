@@ -1,0 +1,150 @@
+Build a polished, scripted interactive demo app called "ARK" 
+(Actionable Recommendation Knowledge Engine) for Phenome Health. 
+This is a board-level demo — not a functional app. All data is 
+pre-loaded. Every interaction triggers a pre-determined reveal. 
+The UI should feel like premium medical software: clean, confident, 
+data-dense but not cluttered.
+
+## TECH STACK
+- React + Vite
+- Tailwind CSS for all styling
+- Framer Motion for animations
+- React Flow for knowledge graph visualization
+- No backend, no API calls — all data is embedded in the app
+
+## COLOR SYSTEM
+- Genetic factors: #0E7490 (teal)
+- Lab/biomarker factors: #7C3AED (purple)  
+- Clinical factors: #B45309 (amber)
+- Background: #0F172A (dark navy)
+- Card background: #1E293B
+- Text primary: #F1F5F9
+- Text secondary: #94A3B8
+- Accent/highlight: #38BDF8
+- Established evidence: #10B981 (green)
+- Hidden gems evidence: #F59E0B (amber)
+
+## LAYOUT
+Three-panel layout:
+- Left panel (25%): Patient selector + factor profile
+- Center panel (45%): Knowledge graph visualization
+- Right panel (30%): Recommendations + evidence drawer
+
+## EMBEDDED DATA
+Use this exact JSON as your data source — paste it directly 
+into a data.js file:
+
+[PASTE THE FULL ark_demo_data.json CONTENTS HERE]
+
+Additionally, augment each patient's factors with bar widths 
+for visualization, matching the original diagram:
+
+Patient A factors with bar widths (0-1 scale):
+  genetic: CAD_PRS=0.85, AGT=0.7
+  labs: High_LDL=0.8
+  clinical: High_BP=0.75
+
+Patient B factors with bar widths:
+  genetic: BMI_PRS=0.6, MTHFR=0.75, NOS3=0.65
+  labs: High_Homocysteine=0.8, Low_EPA_DHA=0.7
+  clinical: High_BMI=0.7, High_BP=0.65
+
+Patient C factors with bar widths:
+  genetic: CAD_PRS=0.85, AFIB_PRS=0.8, AGT=0.7, SLCO1B1=0.9
+  labs: High_LDL=0.75, Low_EPA_DHA=0.6
+  clinical: High_BP=0.7
+
+## DEMO FLOW
+
+### Step 1: Landing State
+- Header: "ARK — Actionable Recommendation Knowledge Engine"
+- Subtitle: "Phenome Health | Powered by KRAKEN Knowledge Graph"
+- Three patient cards side by side, each showing name and 
+  brief description
+- Subtle pulsing animation on "Select Patient" buttons
+
+### Step 2: Patient Selected
+- Left panel shows animated factor profile bars
+  - Bars animate in sequentially, color-coded by type
+  - Each bar shows factor name and colored fill
+  - Group labels: "Genomic", "Laboratory", "Clinical"
+- Center panel shows: "Querying KRAKEN knowledge graph..."
+  with animated node dots appearing (1.5 second delay only)
+- Right panel empty with placeholder
+
+### Step 3: Graph Appears (auto-triggers after delay)
+- React Flow graph animates in showing the primary subgraph
+  for this patient
+- For Patient C default to slco1b1_statin_pgx subgraph
+- Node styling by category:
+  - Gene nodes: teal circle, larger
+  - Drug nodes: purple hexagon
+  - Disease nodes: amber diamond
+  - Process nodes: gray rectangle
+- Edges animate in one by one with predicate label
+- Node tooltip on hover shows: name, category, CURIE id
+- Evidence badge in corner: source_db name (e.g. "PharmGKB")
+  with GWAS p-value if present
+
+### Step 4: Recommendations appear (staggered, right panel)
+- Each recommendation card animates in with 200ms stagger
+- Card shows:
+  - Category icon (💊 pharma, 🥗 lifestyle, 📊 monitoring)
+  - Recommendation text (bold)
+  - Detail text (smaller, secondary color)
+  - Evidence badge: green "Established" or amber "Novel Finding"
+  - Source chips: small pills showing "PharmGKB", "GWAS Catalog" etc.
+- Cards are clickable
+
+### Step 5: Recommendation clicked → Evidence drawer
+- Clicking any recommendation highlights it and switches 
+  the center graph to show that recommendation's subgraph
+- Right panel shows expanded evidence:
+  - Path summary text from subgraph
+  - Edge-by-edge evidence list:
+    [SourceNode] → [predicate] → [TargetNode]
+    Source: DisGeNET | GWAS p=3e-09 | PMID:31220337
+  - "Why not generic AI?" comparison box:
+    Left: ARK output (specific, PGx-adjusted)
+    Right: "A standard recommendation would suggest: 
+    atorvastatin 40mg daily" (no PGx consideration shown)
+
+### Step 6: Compare patients
+- "Compare Patients" button in header
+- Side-by-side view of all three factor profiles
+- Highlight differences with subtle glow on differing factors
+- Show how recommendations diverge for same risk domain
+
+## GRAPH VISUALIZATION DETAILS
+
+Use React Flow with custom node types:
+
+GeneNode: 
+  - Teal filled circle, white text
+  - Size proportional to edge_count in data
+  - Glow effect on hover
+
+DrugNode:
+  - Purple hexagon shape (use CSS clip-path)
+  - White text
+  - Slight transparency
+
+DiseaseNode:
+  - Amber diamond shape
+  - Dark text
+
+Edges:
+  - Animated dashed line (CSS animation)
+  - Color matches source node type
+  - Label shows predicate in readable form:
+    "gene_associated_with_condition" → "associated with"
+    "affects" → "affects"
+    "interacts_with" → "interacts with"
+  - On hover: show source_db and edge_count as tooltip
+
+Layout: Use dagre layout algorithm for automatic 
+hierarchical positioning. Gene nodes on left, 
+diseases/drugs on right.
+
+## SCRIPTED CONSTRAINTS
+- Patient selector has exactly 3 options —
