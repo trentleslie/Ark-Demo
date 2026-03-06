@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { FileText, Pill, Salad, ActivitySquare, ExternalLink, ShieldCheck, Search, ChevronRight, X } from "lucide-react";
+import { FileText, Pill, Salad, ActivitySquare, ExternalLink, ShieldCheck, Search, ChevronRight, X, Brain } from "lucide-react";
 
 interface Recommendation {
   id: string;
